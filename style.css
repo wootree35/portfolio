@@ -6,7 +6,7 @@
   --bg:         #0a0a0a;
   --bg-panel:   #141414;
   --bg-panel-2: #1e1e1e;
-  --accent:     #0096C8;
+  --accent:     #C8A040;
   --gold:       #C8A040;
   --gold-dim:   rgba(200,160,64,0.55);
   --text:       #E0E0E0;
@@ -52,7 +52,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-main);
   font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em;
   padding: 6px 14px; border: 1px solid transparent; transition: all 0.2s;
 }
-.nav-link:hover { color: var(--accent); border-color: rgba(0,150,200,0.4); background: rgba(0,150,200,0.06); }
+.nav-link:hover { color: var(--accent); border-color: rgba(200,160,64,0.4); background: rgba(200,160,64,0.06); }
 
 /* ---- HERO ---- */
 .hero {
@@ -116,7 +116,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-main);
   text-decoration: none; transition: all 0.2s;
 }
 .btn-primary { color: var(--accent); border: 1px solid var(--accent); background: transparent; }
-.btn-primary:hover { background: var(--accent); color: #000; box-shadow: 0 0 28px rgba(0,150,200,0.4); }
+.btn-primary:hover { background: var(--accent); color: #000; box-shadow: 0 0 28px rgba(200,160,64,0.4); }
 .btn-icon { font-size: 10px; }
 
 .hero-statusbar {
@@ -130,7 +130,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-main);
 .status-item { display: flex; align-items: center; gap: 7px; }
 .status-dot {
   width: 6px; height: 6px; border-radius: 50%;
-  background: #40C8A0; box-shadow: 0 0 6px #40C8A0;
+  background: var(--gold); box-shadow: 0 0 6px var(--gold);
   animation: pulse 2.4s ease-in-out infinite;
 }
 @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
@@ -350,7 +350,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--font-main);
   text-decoration: none; padding: 13px 28px; border: 1px solid var(--border-mid);
   transition: all 0.2s; letter-spacing: 0.04em;
 }
-.contact-link:hover { color: var(--accent); border-color: var(--accent); background: rgba(0,150,200,0.07); }
+.contact-link:hover { color: var(--accent); border-color: var(--accent); background: rgba(200,160,64,0.07); }
 
 .footer-bottom {
   display: flex; justify-content: space-between;
