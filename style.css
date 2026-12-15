@@ -335,6 +335,201 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* =============================================
+   PERSONAL PORTFOLIO SECTION
+   ============================================= */
+.personal-section {
+  background: #0d0d0d;
+  padding-bottom: 100px;
+  border-top: 1px solid var(--border);
+}
+
+.personal-header {
+  padding: 100px 48px 48px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.ph-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.ph-line {
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.5;
+}
+.ph-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: var(--gold);
+}
+.ph-title {
+  font-family: var(--font-serif);
+  font-size: clamp(38px, 5.5vw, 68px);
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 14px;
+  letter-spacing: 0.02em;
+}
+.ph-desc {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 0.18em;
+  margin-bottom: 44px;
+}
+.ph-rule {
+  height: 1px;
+  background: linear-gradient(to right, var(--gold-dim), transparent);
+}
+
+.personal-filters {
+  display: flex;
+  gap: 8px;
+  padding: 36px 48px 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.pfilter-btn {
+  padding: 7px 22px;
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: transparent;
+  color: rgba(255,255,255,0.45);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.22s;
+}
+.pfilter-btn:hover {
+  border-color: rgba(200,160,64,0.5);
+  color: var(--gold);
+  background: rgba(200,160,64,0.06);
+}
+.pfilter-btn.active {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(200,160,64,0.1);
+}
+
+.personal-grid {
+  columns: 3 280px;
+  column-gap: 4px;
+  padding: 0 4px;
+}
+.personal-item {
+  break-inside: avoid;
+  margin-bottom: 4px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  display: block;
+  line-height: 0;
+}
+.personal-item img {
+  width: 100%;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.personal-item .pi-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0);
+  transition: background 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 16px;
+  gap: 3px;
+}
+.personal-item:hover .pi-overlay { background: rgba(0,0,0,0.5); }
+.personal-item:hover img { transform: scale(1.04); }
+.pi-title {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: rgba(255,255,255,0);
+  transition: color 0.3s;
+  letter-spacing: 0.04em;
+}
+.pi-cat {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: rgba(200,160,64,0);
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.personal-item:hover .pi-title { color: rgba(255,255,255,0.9); }
+.personal-item:hover .pi-cat { color: var(--gold); }
+.personal-item.p-hidden { display: none; }
+
+/* Video Works */
+.personal-videos {
+  padding: 80px 48px 0;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.pvid-label {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+.pvid-line { flex: 1; height: 1px; background: var(--border-mid); }
+.pvid-label span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.pvid-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.pvid-item {
+  position: relative;
+  border: 1px solid rgba(200,160,64,0.25);
+  background: #000;
+  aspect-ratio: 16/9;
+  box-shadow: 0 0 40px rgba(0,0,0,0.5);
+}
+.pvid-item iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pvid-corner {
+  position: absolute;
+  width: 14px; height: 14px;
+  border-color: var(--gold);
+  border-style: solid;
+  z-index: 2;
+  pointer-events: none;
+}
+.pvid-tl { top: -1px; left: -1px;   border-width: 2px 0 0 2px; }
+.pvid-tr { top: -1px; right: -1px;  border-width: 2px 2px 0 0; }
+.pvid-bl { bottom: -1px; left: -1px;  border-width: 0 0 2px 2px; }
+.pvid-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+@media (max-width: 768px) {
+  .personal-header { padding: 70px 24px 36px; }
+  .personal-filters { padding: 24px 24px 32px; }
+  .personal-videos { padding: 60px 24px 0; }
+  .pvid-grid { grid-template-columns: 1fr; }
+}
+
+/* =============================================
    VIDEO SECTION
    ============================================= */
 .video-section {

@@ -206,6 +206,7 @@ function openLightbox(globalIndex) {
   showLightboxImage();
   lightbox.classList.add('open');
   document.body.style.overflow = 'hidden';
+  lightbox.dataset.mode = 'gallery';
 }
 
 function showLightboxImage() {
@@ -250,3 +251,135 @@ lightbox.addEventListener('touchend', e => {
   const dx = e.changedTouches[0].clientX - touchStartX;
   if (Math.abs(dx) > 50) dx < 0 ? nextImage() : prevImage();
 }, { passive: true });
+
+// =============================================
+//  Personal Portfolio
+// =============================================
+const PERSONAL_IMAGES = [
+  // Props
+  { file: 'woosung-nam-11.jpg',                      cat: 'props', title: 'Castrol Oil Drum'          },
+  { file: '-1.jpg',                                  cat: 'props', title: 'Blue Barrel'               },
+  { file: '-ibc-water-tank.jpg',                     cat: 'props', title: 'IBC Water Tank'            },
+  { file: '-greenbox-renew-4.jpg',                   cat: 'props', title: 'Military Storage Box'      },
+  { file: 'woosung-nam-0817-oil-can4001.jpg',        cat: 'props', title: 'Military Radio Equipment'  },
+  { file: 'woosung-nam-tbrender.jpg',                cat: 'props', title: 'Military Ammo Crate'       },
+  { file: 'woosung-nam-0.jpg',                       cat: 'props', title: 'Props Collection'          },
+
+  // Environment
+  { file: 'woosung-nam-post-main-auto5-0424.jpg',       cat: 'env', title: 'Post-Apocalyptic City'  },
+  { file: 'woosung-nam-2024-08-17-115223.jpg',          cat: 'env', title: 'Post-Apocalyptic City'  },
+  { file: 'woosung-nam-2024-08-17-1152234.jpg',         cat: 'env', title: 'Post-Apocalyptic City'  },
+  { file: 'woosung-nam-2024-08-17-1152234000.jpg',      cat: 'env', title: 'Post-Apocalyptic City'  },
+  { file: 'woosung-nam-highresscreenshot00004-0-5x.webp', cat: 'env', title: 'Medieval Village'     },
+  { file: 'woosung-nam-highresscreenshot00006-0-5x.webp', cat: 'env', title: 'Medieval Village'     },
+  { file: 'woosung-nam-highresscreenshot00015-0-5x.webp', cat: 'env', title: 'Medieval Village'     },
+  { file: 'woosung-nam-highresscreenshot00017-0-5x.webp', cat: 'env', title: 'Medieval Village'     },
+  { file: 'woosung-nam-newworld-070-0-75x.jpg',         cat: 'env', title: 'New World'              },
+];
+
+const CAT_LABEL = { all: 'All', props: 'Props', env: 'Environment' };
+
+const personalGrid = document.getElementById('personal-grid');
+let pLightboxList = [];
+let pLightboxCurrent = 0;
+
+function buildPersonalGrid() {
+  personalGrid.innerHTML = '';
+  PERSONAL_IMAGES.forEach((img, i) => {
+    const item = document.createElement('div');
+    item.className = 'personal-item';
+    item.dataset.cat = img.cat;
+    item.dataset.pindex = i;
+
+    const el = document.createElement('img');
+    el.src = `assets/personal/${img.file}`;
+    el.alt = img.title;
+    el.loading = 'lazy';
+    el.decoding = 'async';
+
+    const overlay = document.createElement('div');
+    overlay.className = 'pi-overlay';
+
+    const title = document.createElement('span');
+    title.className = 'pi-title';
+    title.textContent = img.title;
+
+    const cat = document.createElement('span');
+    cat.className = 'pi-cat';
+    cat.textContent = CAT_LABEL[img.cat];
+
+    overlay.appendChild(title);
+    overlay.appendChild(cat);
+    item.appendChild(el);
+    item.appendChild(overlay);
+    item.addEventListener('click', () => openPersonalLightbox(i));
+    personalGrid.appendChild(item);
+  });
+}
+
+buildPersonalGrid();
+
+// Personal filter
+let pCurrentFilter = 'all';
+const pFilterBtns = document.querySelectorAll('.pfilter-btn');
+
+pFilterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    pFilterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    pCurrentFilter = btn.dataset.pfilter;
+    applyPersonalFilter();
+  });
+});
+
+function applyPersonalFilter() {
+  personalGrid.querySelectorAll('.personal-item').forEach(item => {
+    const match = pCurrentFilter === 'all' || item.dataset.cat === pCurrentFilter;
+    item.classList.toggle('p-hidden', !match);
+  });
+}
+
+// Personal lightbox (reuses main lightbox)
+function getPersonalVisible() {
+  if (pCurrentFilter === 'all') return PERSONAL_IMAGES;
+  return PERSONAL_IMAGES.filter(img => img.cat === pCurrentFilter);
+}
+
+function openPersonalLightbox(globalIndex) {
+  pLightboxList = getPersonalVisible();
+  const img = PERSONAL_IMAGES[globalIndex];
+  pLightboxCurrent = pLightboxList.indexOf(img);
+  if (pLightboxCurrent < 0) pLightboxCurrent = 0;
+  showPersonalLightboxImage();
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  lightbox.dataset.mode = 'personal';
+}
+
+function showPersonalLightboxImage() {
+  const img = pLightboxList[pLightboxCurrent];
+  lbImg.src = `assets/personal/${img.file}`;
+  lbMood.textContent = img.title;
+  lbCount.textContent = `${pLightboxCurrent + 1} / ${pLightboxList.length}`;
+}
+
+// Override prev/next to handle both modes
+function prevImage() {
+  if (lightbox.dataset.mode === 'personal') {
+    pLightboxCurrent = (pLightboxCurrent - 1 + pLightboxList.length) % pLightboxList.length;
+    showPersonalLightboxImage();
+  } else {
+    lbCurrent = (lbCurrent - 1 + lbList.length) % lbList.length;
+    showLightboxImage();
+  }
+}
+
+function nextImage() {
+  if (lightbox.dataset.mode === 'personal') {
+    pLightboxCurrent = (pLightboxCurrent + 1) % pLightboxList.length;
+    showPersonalLightboxImage();
+  } else {
+    lbCurrent = (lbCurrent + 1) % lbList.length;
+    showLightboxImage();
+  }
+}
