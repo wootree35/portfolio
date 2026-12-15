@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nam Woosung — Unreal Engine Artist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-bracket">[</span><span class="logo-name">NWS</span><span class="logo-bracket">]</span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="#hero" class="nav-link">HOME</a></li>
+        <li><a href="#gallery" class="nav-link">GALLERY</a></li>
+        <li><a href="#contact" class="nav-link">CONTACT</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="assets/hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-scanlines"></div>
+    <div class="hero-vignette"></div>
+
+    <div class="vp-corner vp-tl"></div>
+    <div class="vp-corner vp-tr"></div>
+    <div class="vp-corner vp-bl"></div>
+    <div class="vp-corner vp-br"></div>
+
+    <div class="vp-label vp-label-tl">
+      <span>PERSPECTIVE</span><span class="vp-sep">|</span><span>LIT</span>
+    </div>
+    <div class="vp-label vp-label-tr">
+      <span>UE5</span><span class="vp-sep">|</span><span>SM6</span>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span class="eyebrow-text">UNREAL ENGINE WORLD BUILDER</span>
+        <span class="eyebrow-line"></span>
+      </div>
+      <h1 class="hero-name">
+        <span class="name-first">Nam</span>
+        <span class="name-last">Woosung</span>
+      </h1>
+      <p class="hero-subtitle" id="hero-subtitle"></p>
+      <div class="hero-actions">
+        <a href="#gallery" class="btn btn-primary">
+          <span class="btn-icon">▶</span>
+          <span>VIEW WORK</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-statusbar">
+      <div class="status-left">
+        <span class="status-item"><span class="status-dot"></span>WORLD COMPOSITION</span>
+        <span class="status-item">NANITE ENABLED</span>
+        <span class="status-item">LUMEN ENABLED</span>
+      </div>
+      <div class="status-right">
+        <span class="status-item">UNREAL ENGINE 5</span>
+      </div>
+    </div>
+
+    <div class="scroll-indicator"><div class="scroll-wheel"></div></div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="gallery-section">
+
+    <!-- ArcheAge Chronicles Logo -->
+    <div class="ac-header">
+      <div class="ac-ornament"></div>
+      <img class="ac-logo-img" src="assets/ac-logo.png" alt="ArcheAge Chronicles">
+      <div class="ac-ornament"></div>
+      <p class="ac-credit">World Screenshot Collection &nbsp;·&nbsp; Nam Woosung</p>
+    </div>
+
+    <!-- Mood Filters -->
+    <div class="gallery-filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="village">마을</button>
+      <button class="filter-btn" data-filter="nature">자연</button>
+      <button class="filter-btn" data-filter="mystical">신비</button>
+      <button class="filter-btn" data-filter="ruins">유적</button>
+      <button class="filter-btn" data-filter="dark">어둠</button>
+      <button class="filter-btn" data-filter="cave">동굴</button>
+      <button class="filter-btn" data-filter="autumn">가을</button>
+    </div>
+
+    <!-- Photo Grid -->
+    <div class="gallery-grid" id="gallery-grid"></div>
+
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <div class="lb-bg" id="lb-bg"></div>
+    <button class="lb-close" id="lb-close">✕</button>
+    <button class="lb-nav lb-prev" id="lb-prev">&#8249;</button>
+    <button class="lb-nav lb-next" id="lb-next">&#8250;</button>
+    <div class="lb-frame">
+      <img class="lb-img" id="lb-img" src="" alt="">
+    </div>
+    <div class="lb-footer">
+      <span class="lb-mood" id="lb-mood"></span>
+      <span class="lb-count" id="lb-count"></span>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <footer id="contact" class="contact">
+    <div class="container">
+      <div class="contact-panel">
+        <div class="contact-header">
+          <span class="panel-tab active">CONTACT</span>
+        </div>
+        <div class="contact-body">
+          <h2 class="contact-title">Let's Build Together</h2>
+          <p class="contact-desc">Game world builder & Unreal Engine artist open for collaboration.</p>
+          <div class="contact-links">
+            <a href="mailto:wootree35@gmail.com" class="contact-link">
+              <span>✉</span><span>wootree35@gmail.com</span>
+            </a>
+            <a href="https://github.com/wootree35" class="contact-link" target="_blank" rel="noopener">
+              <span>⌥</span><span>github.com/wootree35</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nam Woosung</span>
+        <span>ArcheAge Chronicles · Unreal Engine 5</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
