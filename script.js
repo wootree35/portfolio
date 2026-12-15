@@ -257,27 +257,29 @@ lightbox.addEventListener('touchend', e => {
 // =============================================
 const PERSONAL_IMAGES = [
   // Props
-  { file: 'woosung-nam-11.jpg',                      cat: 'props', title: 'Castrol Oil Drum'          },
-  { file: '-1.jpg',                                  cat: 'props', title: 'Blue Barrel'               },
-  { file: '-ibc-water-tank.jpg',                     cat: 'props', title: 'IBC Water Tank'            },
-  { file: '-greenbox-renew-4.jpg',                   cat: 'props', title: 'Military Storage Box'      },
-  { file: 'woosung-nam-0817-oil-can4001.jpg',        cat: 'props', title: 'Military Radio Equipment'  },
-  { file: 'woosung-nam-tbrender.jpg',                cat: 'props', title: 'Military Ammo Crate'       },
-  { file: 'woosung-nam-0.jpg',                       cat: 'props', title: 'Props Collection'          },
+  { file: 'woosung-nam-11.jpg',                        cat: 'props',   title: 'Castrol Oil Drum'         },
+  { file: '-1.jpg',                                    cat: 'props',   title: 'Blue Barrel'              },
+  { file: '-ibc-water-tank.jpg',                       cat: 'props',   title: 'IBC Water Tank'           },
+  { file: '-greenbox-renew-4.jpg',                     cat: 'props',   title: 'Military Storage Box'     },
+  { file: 'woosung-nam-0817-oil-can4001.jpg',          cat: 'props',   title: 'Military Radio Equipment' },
+  { file: 'woosung-nam-tbrender.jpg',                  cat: 'props',   title: 'Military Ammo Crate'      },
+  { file: 'woosung-nam-0.jpg',                         cat: 'props',   title: 'Props Collection'         },
 
-  // Environment
-  { file: 'woosung-nam-post-main-auto5-0424.jpg',       cat: 'env', title: 'Post-Apocalyptic City'  },
-  { file: 'woosung-nam-2024-08-17-115223.jpg',          cat: 'env', title: 'Post-Apocalyptic City'  },
-  { file: 'woosung-nam-2024-08-17-1152234.jpg',         cat: 'env', title: 'Post-Apocalyptic City'  },
-  { file: 'woosung-nam-2024-08-17-1152234000.jpg',      cat: 'env', title: 'Post-Apocalyptic City'  },
-  { file: 'woosung-nam-highresscreenshot00004-0-5x.webp', cat: 'env', title: 'Medieval Village'     },
-  { file: 'woosung-nam-highresscreenshot00006-0-5x.webp', cat: 'env', title: 'Medieval Village'     },
-  { file: 'woosung-nam-highresscreenshot00015-0-5x.webp', cat: 'env', title: 'Medieval Village'     },
-  { file: 'woosung-nam-highresscreenshot00017-0-5x.webp', cat: 'env', title: 'Medieval Village'     },
-  { file: 'woosung-nam-newworld-070-0-75x.jpg',         cat: 'env', title: 'New World'              },
+  // Modern / Post-Apocalyptic
+  { file: 'woosung-nam-post-main-auto5-0424.jpg',      cat: 'modern',  title: 'Post-Apocalyptic City'    },
+  { file: 'woosung-nam-2024-08-17-115223.jpg',         cat: 'modern',  title: 'Post-Apocalyptic City'    },
+  { file: 'woosung-nam-2024-08-17-1152234.jpg',        cat: 'modern',  title: 'Post-Apocalyptic City'    },
+  { file: 'woosung-nam-2024-08-17-1152234000.jpg',     cat: 'modern',  title: 'Post-Apocalyptic City'    },
+
+  // Medieval / Fantasy
+  { file: 'woosung-nam-highresscreenshot00004-0-5x.webp', cat: 'medieval', title: 'Medieval Village'    },
+  { file: 'woosung-nam-highresscreenshot00006-0-5x.webp', cat: 'medieval', title: 'Medieval Village'    },
+  { file: 'woosung-nam-highresscreenshot00015-0-5x.webp', cat: 'medieval', title: 'Medieval Village'    },
+  { file: 'woosung-nam-highresscreenshot00017-0-5x.webp', cat: 'medieval', title: 'Medieval Village'    },
+  { file: 'woosung-nam-newworld-070-0-75x.jpg',           cat: 'medieval', title: 'New World'           },
 ];
 
-const CAT_LABEL = { all: 'All', props: 'Props', env: 'Environment' };
+const CAT_LABEL = { all: 'All', props: 'Props', modern: '현대', medieval: '중세' };
 
 const personalGrid = document.getElementById('personal-grid');
 let pLightboxList = [];

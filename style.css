@@ -503,11 +503,13 @@ a { color: inherit; text-decoration: none; }
   aspect-ratio: 16/9;
   box-shadow: 0 0 40px rgba(0,0,0,0.5);
 }
-.pvid-item iframe {
+.pvid-item iframe,
+.pvid-item video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  background: #000;
 }
 .pvid-corner {
   position: absolute;
