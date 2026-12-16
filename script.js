@@ -290,37 +290,65 @@ const personalGrid = document.getElementById('personal-grid');
 let pLightboxList = [];
 let pLightboxCurrent = 0;
 
+const PG_GROUPS = [
+  { cat: 'props',    label: 'PROPS' },
+  { cat: 'modern',   label: '현대 · ENVIRONMENT' },
+  { cat: 'medieval', label: '중세 · ENVIRONMENT' },
+];
+
+function makePersonalItem(img, globalIdx) {
+  const item = document.createElement('div');
+  item.className = 'personal-item';
+  item.dataset.cat = img.cat;
+  item.dataset.pindex = globalIdx;
+
+  const el = document.createElement('img');
+  el.src = `assets/personal/${img.file}`;
+  el.alt = img.title;
+  el.loading = 'lazy';
+  el.decoding = 'async';
+
+  const overlay = document.createElement('div');
+  overlay.className = 'pi-overlay';
+  const titleEl = document.createElement('span');
+  titleEl.className = 'pi-title';
+  titleEl.textContent = img.title;
+  const catEl = document.createElement('span');
+  catEl.className = 'pi-cat';
+  catEl.textContent = CAT_LABEL[img.cat];
+  overlay.appendChild(titleEl);
+  overlay.appendChild(catEl);
+
+  item.appendChild(el);
+  item.appendChild(overlay);
+  item.addEventListener('click', () => openPersonalLightbox(globalIdx));
+  return item;
+}
+
 function buildPersonalGrid() {
   personalGrid.innerHTML = '';
-  PERSONAL_IMAGES.forEach((img, i) => {
-    const item = document.createElement('div');
-    item.className = 'personal-item';
-    item.dataset.cat = img.cat;
-    item.dataset.pindex = i;
+  PG_GROUPS.forEach(group => {
+    const groupEl = document.createElement('div');
+    groupEl.className = 'pg-group';
+    groupEl.dataset.group = group.cat;
 
-    const el = document.createElement('img');
-    el.src = `assets/personal/${img.file}`;
-    el.alt = img.title;
-    el.loading = 'lazy';
-    el.decoding = 'async';
+    const labelWrap = document.createElement('div');
+    labelWrap.className = 'pg-label-wrap';
+    labelWrap.innerHTML = `
+      <span class="pg-label-line-short"></span>
+      <span class="pg-label-text">${group.label}</span>
+      <span class="pg-label-line-long"></span>`;
 
-    const overlay = document.createElement('div');
-    overlay.className = 'pi-overlay';
+    const itemsEl = document.createElement('div');
+    itemsEl.className = 'pg-items';
 
-    const title = document.createElement('span');
-    title.className = 'pi-title';
-    title.textContent = img.title;
+    PERSONAL_IMAGES.forEach((img, idx) => {
+      if (img.cat === group.cat) itemsEl.appendChild(makePersonalItem(img, idx));
+    });
 
-    const cat = document.createElement('span');
-    cat.className = 'pi-cat';
-    cat.textContent = CAT_LABEL[img.cat];
-
-    overlay.appendChild(title);
-    overlay.appendChild(cat);
-    item.appendChild(el);
-    item.appendChild(overlay);
-    item.addEventListener('click', () => openPersonalLightbox(i));
-    personalGrid.appendChild(item);
+    groupEl.appendChild(labelWrap);
+    groupEl.appendChild(itemsEl);
+    personalGrid.appendChild(groupEl);
   });
 }
 
@@ -340,9 +368,14 @@ pFilterBtns.forEach(btn => {
 });
 
 function applyPersonalFilter() {
-  personalGrid.querySelectorAll('.personal-item').forEach(item => {
-    const match = pCurrentFilter === 'all' || item.dataset.cat === pCurrentFilter;
-    item.classList.toggle('p-hidden', !match);
+  personalGrid.querySelectorAll('.pg-group').forEach(group => {
+    const items = group.querySelectorAll('.personal-item');
+    items.forEach(item => {
+      const match = pCurrentFilter === 'all' || item.dataset.cat === pCurrentFilter;
+      item.classList.toggle('p-hidden', !match);
+    });
+    const hasVisible = [...items].some(item => !item.classList.contains('p-hidden'));
+    group.style.display = hasVisible ? '' : 'none';
   });
 }
 
