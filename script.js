@@ -61,6 +61,8 @@ const IMAGES = [
   { file: 'ScreenShot00029111.jpg',        mood: 'nature' },
 
   // 신비 — Mystical
+  { file: 'ScreenShot00005b.jpg',          mood: 'mystical' },
+  { file: 'ScreenShot00006b.jpg',          mood: 'mystical' },
   { file: 'ScreenShot00001.jpg',           mood: 'mystical' },
   { file: 'ScreenShot00002.jpg',           mood: 'mystical' },
   { file: 'ScreenShot00038.jpg',           mood: 'mystical' },
@@ -71,6 +73,7 @@ const IMAGES = [
   { file: 'ScreenShot0002400000.jpg',      mood: 'mystical' },
 
   // 유적 — Ruins
+  { file: 'ScreenShot00016b.jpg',          mood: 'ruins' },
   { file: 'ScreenShot00012.jpg',           mood: 'ruins' },
   { file: 'ScreenShot00015.jpg',           mood: 'ruins' },
   { file: 'ScreenShot00020.jpg',           mood: 'ruins' },
@@ -91,6 +94,8 @@ const IMAGES = [
   { file: 'ScreenShot00002gfhdfhgd.jpg',   mood: 'ruins' },
 
   // 어둠 — Dark / Night
+  { file: 'ScreenShot00003b.jpg',          mood: 'dark' },
+  { file: 'ScreenShot00011b.jpg',          mood: 'dark' },
   { file: 'ScreenShot00005.jpg',           mood: 'dark' },
   { file: 'ScreenShot00006.jpg',           mood: 'dark' },
   { file: 'ScreenShot00008.jpg',           mood: 'dark' },
